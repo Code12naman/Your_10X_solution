@@ -1,0 +1,7 @@
+Your 10x Solution is an AI Knowledge Assistant API capstone project.
+The objective is to let users upload documents, ask questions in plain English, and receive answers with source citations.
+The document ingestion pipeline parses files, splits text into overlapping chunks, creates embeddings, and stores chunks with an owner ID.
+The question pipeline validates the question, retrieves relevant passages from the user's own documents, builds a prompt, calls a language model, and checks citations.
+The system should say that the documents do not contain the answer when there is not enough supporting evidence.
+The backend includes authentication, document listing and deletion, summaries with action items, usage tracking, rate limiting, and health checks.
+The current educational demo uses keyword retrieval and a simple extractive summary. Embeddings, a vector database, and a live Claude API integration are future upgrades.

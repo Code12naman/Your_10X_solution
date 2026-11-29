@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your 10x Solution | Knowledge Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css?v=5">
+    <script src="/static/app.js?v=5" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        ✦ Your 10x Solution
+        <small>AI Knowledge Assistant API · SIP Capstone Demo</small>
+      </div>
+      <span class="pill" id="state">Not signed in</span>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>Ask your documents, not the internet.</h1>
+        <p class="muted">Upload your notes or reports, ask a question, and see the source passages used.</p>
+      </div>
+
+      <div class="grid">
+        <aside class="card">
+          <h2>1. Account</h2>
+          <label class="sr-only" for="email">Email address</label>
+          <input class="field" id="email" type="email" placeholder="Email address" value="student@example.com" autocomplete="email">
+          <label class="sr-only" for="password">Password</label>
+          <input class="field" id="password" type="password" placeholder="Password (at least 8 characters)" value="student123" autocomplete="current-password">
+          <div class="stack">
+            <button class="btn" id="registerButton" type="button">Create account</button>
+            <button class="btn alt" id="loginButton" type="button">Login</button>
+          </div>
+          <div id="authMsg" role="status">Create a demo account or log in. Your token is kept only in this browser tab.</div>
+
+          <hr class="divider">
+
+          <h2>2. Add a document</h2>
+          <div class="upload" id="uploadDropzone">
+            <div class="upload-icon" aria-hidden="true">📄</div>
+            <b>Upload TXT, Markdown, PDF, or Word</b>
+            <p class="muted upload-hint">Maximum file size: 1 MB</p>
+            <label class="sr-only" for="file">Choose a TXT, Markdown, PDF, or Word document</label>
+            <input type="file" id="file" accept=".txt,.md,.markdown,.pdf,.docx">
+            <button class="btn" id="uploadButton" type="button">Upload document</button>
+            <div id="uploadStatus" class="upload-status" role="status" aria-live="polite">
+              Sign in and choose a document to get started.
+            </div>
+          </div>
+          <div class="stack">
+            <button class="btn alt" id="refreshButton" type="button">Refresh documents</button>
+            <button class="btn alt" id="usageButton" type="button">My usage</button>
+          </div>
+          <div id="docs" class="docs" aria-live="polite"></div>
+          <div id="notice" role="status"></div>
+        </aside>
+
+        <section class="card chat" aria-label="Document assistant">
+          <div class="chathead">
+            <b>3. Ask the assistant</b>
+            <span class="muted" id="docStatus">Waiting for document</span>
+          </div>
+          <aside class="document-info" id="documentInfo" hidden aria-live="polite"></aside>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="welcome">
+              <div class="welcome-icon" aria-hidden="true">✧</div>
+              <b>Your document assistant is ready</b>
+              Log in, upload a document, and ask a question about its contents.
+            </div>
+          </div>
+          <form class="composer" id="questionForm">
+            <label class="sr-only" for="question">Ask a question about your documents</label>
+            <input id="question" placeholder="Example: What is the main objective?">
+            <button class="btn" id="askButton" type="submit">Ask ↗</button>
+          </form>
+          <div class="chat-actions">
+            <button class="btn alt" id="summarizeButton" type="button">Summarize selected document</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>Educational MVP · FastAPI + SQLite · Document-scoped, source-grounded retrieval</footer>
+  </body>
+</html>
